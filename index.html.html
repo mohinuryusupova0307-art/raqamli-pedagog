@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAQAMLI PEDAGOG — Kasbiy Rivojlanish Mini Ilovasi</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0ea5e9;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0ea5e9 100%);
+      color: #fff;
+      padding: 28px 20px 36px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: -22px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 10px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #1e3a8a;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* Greeting Box */
+    .greeting-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      background: #eff6ff;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 20px;
+    }
+
+    .greeting-box input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .greeting-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--accent);
+    }
+    .btn-success:hover {
+      background: #059669;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    /* Hero Stats Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 16px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      height: 100%;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Quiz */
+    .question-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-bottom: 4px;
+    }
+
+    .option-label:hover {
+      background: #e2e8f0;
+    }
+
+    .result-banner {
+      display: none;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 16px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    /* Platforms Grid */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .platform-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .platform-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .platform-card h3 {
+      font-size: 1.15rem;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .platform-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    /* 30-day plan */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .plan-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .plan-item.done {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .plan-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .plan-day {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.85rem;
+    }
+
+    .plan-text {
+      font-size: 0.92rem;
+    }
+
+    .plan-item.done .plan-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* QR Section */
+    .qr-box {
+      text-align: center;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px dashed #94a3b8;
+    }
+
+    .qr-box img {
+      margin: 16px auto;
+      border: 8px solid #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      max-width: 240px;
+      width: 100%;
+    }
+
+    .url-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .url-input-row input {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>RAQAMLI PEDAGOG</h1>
+    <p>Kompyuter texnologiyalari yordamida o‘qituvchilarning kasbiy malakalarini oshirib borish mini ilovasi</p>
+  </header>
+
+  <div class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="showTab('home', this)">Bosh sahifa</button>
+      <button class="tab-btn" onclick="showTab('quiz', this)">10 ta test</button>
+      <button class="tab-btn" onclick="showTab('platforms', this)">Platformalar</button>
+      <button class="tab-btn" onclick="showTab('plan', this)">30 kunlik reja</button>
+      <button class="tab-btn" onclick="showTab('qr', this)">QR-kod</button>
+    </nav>
+
+    <!-- 1. BOSH SAHIFA -->
+    <section id="home" class="section active">
+      <div class="card">
+        <div class="greeting-box">
+          <input type="text" id="teacherNameInput" placeholder="Ismingizni kiriting (masalan: Mohinur)" />
+          <button class="btn" onclick="saveName()">Saqlash</button>
+        </div>
+        <h2 id="greetingTitle">Assalomu alaykum, hurmatli pedagog!</h2>
+        <p class="subtitle">
+          Ushbu mini ilova zamonaviy raqamli vositalar orqali pedagogik mahoratni oshirish, o‘z bilimini tekshirish va 30 kunlik kasbiy rivojlanish rejasini kuzatish uchun yaratilgan.
+        </p>
+
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-value" id="homeQuizScore">—</div>
+            <div class="stat-label">Test natijasi (10 tadan)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="homePlanCount">0 / 30</div>
+            <div class="stat-label">Bajarilgan kunlik vazifalar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="homePlanPercent">0%</div>
+            <div class="stat-label">Rivojlanish ko‘rsatkichi</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.9rem; font-weight:600;">
+            <span>30 kunlik reja jarayoni</span>
+            <span id="homeProgressLabel">0%</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar" id="homeProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ilova imkoniyatlari</h2>
+        <ul style="padding-left: 20px; color: var(--muted);">
+          <li><strong>Shaxsiy salomlashish:</strong> Ismingiz brauzerda saqlanib qoladi.</li>
+          <li><strong>Diagnostik test:</strong> Avtomatik tekshiriladigan 10 ta savol va darhol natija.</li>
+          <li><strong>Foydali platformalar:</strong> Canva, Wordwall, Google Forms, Kahoot, Quizizz va boshqa vositalarga to‘g‘ridan-to‘g‘ri havolalar.</li>
+          <li><strong>30 kunlik reja:</strong> Har kuni bajarilgan vazifalarni belgilash va foizda kuzatish.</li>
+          <li><strong>QR-kod:</strong> Talabalar telefon kamerasi orqali bitta havola bilan ochishi uchun tayyor bo‘lim.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. TEST -->
+    <section id="quiz" class="section">
+      <div class="card">
+        <h2>Raqamli pedagogika bo‘yicha 10 ta test</h2>
+        <p class="subtitle">Har bir savolga bitta to‘g‘ri javobni tanlang va yakunda <strong>Natijani ko‘rish</strong> tugmasini bosing.</p>
+        <form id="quizForm"></form>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button type="button" class="btn btn-success" onclick="checkQuiz()">Natijani ko‘rish</button>
+          <button type="button" class="btn btn-outline" onclick="resetQuiz()">Qaytadan yechish</button>
+        </div>
+        <div id="quizResult" class="result-banner"></div>
+      </div>
+    </section>
+
+    <!-- 3. PLATFORMALAR -->
+    <section id="platforms" class="section">
+      <div class="card">
+        <h2>Foydali raqamli platformalar</h2>
+        <p class="subtitle">Darslarni qiziqarli va interaktiv tashkil etish uchun eng ommabop onlayn vositalar.</p>
+        <div class="platform-grid" id="platformGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. 30 KUNLIK REJA -->
+    <section id="plan" class="section">
+      <div class="card">
+        <h2>30 kunlik kasbiy rivojlanish rejasi</h2>
+        <p class="subtitle">Bajarilgan vazifalarni belgilang — natija avtomatik ravishda saqlanadi va foizda hisoblanadi.</p>
+
+        <div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.95rem;">
+          <span id="planSummaryText">Bajarildi: 0 / 30 vazifa</span>
+          <span id="planPercentText">0%</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="planProgressBar"></div>
+        </div>
+
+        <div class="filter-row">
+          <button class="btn btn-outline" onclick="filterPlan('all')">Barchasi</button>
+          <button class="btn btn-outline" onclick="filterPlan('todo')">Bajarilmagan</button>
+          <button class="btn btn-outline" onclick="filterPlan('done')">Bajarilgan</button>
+          <button class="btn btn-outline" style="color:var(--danger); border-color:#fecaca;" onclick="resetPlan()">Tozalash</button>
+        </div>
+
+        <div class="plan-list" id="planList"></div>
+      </div>
+    </section>
+
+    <!-- 5. QR-KOD -->
+    <section id="qr" class="section">
+      <div class="card">
+        <h2>Telefon orqali ochish uchun QR-kod</h2>
+        <p class="subtitle">Ilovani internetga joylashtirgach (masalan, Netlify Drop orqali), havolani shu yerga qo‘ying va talabalarga QR-kodni ko‘rsating.</p>
+
+        <div class="qr-box">
+          <img id="qrImage" src="" alt="QR-kod" />
+          <p id="qrUrlText" style="word-break:break-all; font-size:0.9rem; color:var(--primary); font-weight:600;"></p>
+          <div class="url-input-row">
+            <input type="text" id="customQrUrl" placeholder="Masalan: https://raqamli-pedagog.netlify.app" />
+            <button class="btn" onclick="updateQr()">QR-kodni yangilash</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2026 RAQAMLI PEDAGOG — Amaliy dars uchun tayyorlangan ta’limiy mini ilova
+  </footer>
+
+  <script>
+    // --- DATA ---
+    const quizData = [
+      {
+        q: "1. Quyidagilardan qaysi biri taqdimot, poster va tarqatma materiallar yaratish uchun eng qulay platforma?",
+        options: ["Canva", "WinRAR", "Notepad", "Paint"],
+        answer: 0
+      },
+      {
+        q: "2. Wordwall platformasi asosan nima uchun ishlatiladi?",
+        options: ["PDF fayllarni qisqartirish uchun", "Interaktiv o‘yinlar va viktorinalar yaratish uchun", "Antivirus sifatida", "Video montaj qilish uchun"],
+        answer: 1
+      },
+      {
+        q: "3. O‘quvchilardan tezkor onlayn test va so‘rovnoma olish uchun qaysi Google xizmati ishlatiladi?",
+        options: ["Google Maps", "Google Forms", "Google Earth", "Google Translate"],
+        answer: 1
+      },
+      {
+        q: "4. QR-kod texnologiyasining ta’limdagi asosiy afzalligi nimada?",
+        options: ["Telefon kamerasi orqali manbaga bir soniyada o‘tish imkoniyati", "Matnni chiroyli shriftda yozish", "Kompyuterni tezlashtirish", "Internet tezligini oshirish"],
+        answer: 0
+      },
+      {
+        q: "5. Blended learning (aralash ta’lim) nimani anglatadi?",
+        options: ["Faqat darslikdan o‘qishni", "An’anaviy dars va raqamli texnologiyalarni uyg‘unlashtirishni", "Faqat video ko‘rishni", "Imtihonlarni bekor qilishni"],
+        answer: 1
+      },
+      {
+        q: "6. O‘qituvchi o‘quvchilarning real vaqtda javoblarini raqobat ruhida tekshirish uchun qaysi platformadan foydalanadi?",
+        options: ["Kahoot", "Excel", "Calculator", "WordPad"],
+        answer: 0
+      },
+      {
+        q: "7. Padlet platformasi qanday imkoniyat beradi?",
+        options: ["Virtual doskada jamoaviy fikrlar va materiallar joylash", "Telefonni zaryadlash", "Fayllarni arxivlash", "Skaner qilish"],
+        answer: 0
+      },
+      {
+        q: "8. Raqamli gigiyena va axborot xavfsizligi qoidasiga qaysi biri kiradi?",
+        options: ["Barcha saytlarda bitta oddiy paroldan foydalanish", "Murakkab parol o‘rnatish va shubhali havolalarga kirmaslik", "Parolni doskaga yozib qo‘yish", "Noma’lum fayllarni darhol yuklab olish"],
+        answer: 1
+      },
+      {
+        q: "9. Sun’iy intellekt (SI) vositalari o‘qituvchiga qanday yordam beradi?",
+        options: ["Dars rejasi, test va ijodiy g‘oyalar tayyorlashni tezlashtiradi", "Faqat o‘yin o‘ynash uchun xizmat qiladi", "O‘qituvchini butunlay almashtiradi", "Internetni o‘chirib qo‘yadi"],
+        answer: 0
+      },
+      {
+        q: "10. Gamifikatsiya (o‘yinlashtirish) dars jarayoniga qanday ta’sir ko‘rsatadi?",
+        options: ["O‘quvchilar motivatsiyasi va faolligini oshiradi", "Darsni zerikarli qiladi", "Bilim sifatini pasaytiradi", "Vaqtni bekorga sarflaydi"],
+        answer: 0
+      }
+    ];
+
+    const platformsData = [
+      { name: "Canva", tag: "Dizayn", desc: "Taqdimot, poster, sertifikat va dars uchun vizual materiallar yaratish.", url: "https://www.canva.com/" },
+      { name: "Wordwall", tag: "Interaktiv o‘yin", desc: "Viktorina, krossvord, moslashtirish kabi tayyor o‘yin shablonlari.", url: "https://wordwall.net/" },
+      { name: "Google Forms", tag: "Test va so‘rovnoma", desc: "Avtomatik baholanadigan testlar va ota-onalar so‘rovnomalari.", url: "https://docs.google.com/forms/" },
+      { name: "Kahoot!", tag: "Viktorina", desc: "Real vaqtda jamoaviy va individual musobaqa testlari.", url: "https://kahoot.com/" },
+      { name: "Quizizz", tag: "Gamifikatsiya", desc: "Uyga vazifa va darsda qiziqarli interaktiv testlar o‘tkazish.", url: "https://quizizz.com/" },
+      { name: "Padlet", tag: "Virtual doska", desc: "O‘quvchilarning loyihalari va fikrlarini bir joyga jamlash.", url: "https://padlet.com/" },
+      { name: "LearningApps", tag: "Mashqlar", desc: "Barcha fanlar uchun tayyor interaktiv mashqlar kutubxonasi.", url: "https://learningapps.org/" },
+      { name: "Genially", tag: "Taqdimot", desc: "Animatsiyali, interaktiv taqdimot va infografikalar yaratish.", url: "https://genial.ly/" }
+    ];
+
+    const planTasks = [
+      "Canva’da ro‘yxatdan o‘tish va bitta chiroyli dars sarlavhasini tayyorlash.",
+      "Google Forms’da 5 savolli kichik test tuzib ko‘rish.",
+      "Wordwall’da mavzuga oid 'Tasodifiy g‘ildirak' o‘yinini yaratish.",
+      "Dars uchun bitta foydali QR-kod yaratish va telefondan tekshirish.",
+      "Google Drive’da fan bo‘yicha alohida papka tizimini tartibga solish.",
+      "Kahoot!’da 1 ta sinov viktorinasi tayyorlash.",
+      "PowerPoint yoki Canva’da zamonaviy shrift va ranglar uyg‘unligini o‘rganish.",
+      "O‘quvchilar uchun PDF formatda ixcham tarqatma material tayyorlash.",
+      "Quizizz’da uyga vazifa sifatida 10 ta savol tuzish.",
+      "Padlet’da sinf uchun virtual fikrlar doskasini ochish.",
+      "LearningApps’dan fanga mos 2 ta tayyor mashq topib saqlash.",
+      "Sun’iy intellekt yordamida 1 ta dars ssenariysi g‘oyasini olish.",
+      "Telegram’da dars materiallari uchun maxsus kanal yoki guruhni tartiblash.",
+      "Google Docs’da jamoaviy tahrirlanadigan hujjat yaratishni sinash.",
+      "O‘quvchilar uchun rag‘batlantiruvchi elektron sertifikat shablonini yasash.",
+      "Darsga oid 3 daqiqalik qiziqarli o‘quv videosi topish.",
+      "Google Sheets’da o‘quvchilar faolligini hisoblovchi jadval tuzish.",
+      "Genially’da interaktiv rasm yoki slayd bilan tanishish.",
+      "Raqamli xavfsizlik: muhim akkauntlarda parollarni yangilash.",
+      "Darsda telefon/planshetdan to‘g‘ri foydalanish qoidalarini yozish.",
+      "O‘quvchilar bilimini tekshiruvchi 1 ta mini-so‘rovnoma o‘tkazish.",
+      "Bitta darsni to‘liq raqamli vositalar bilan loyihalash.",
+      "Hamkasblar bilan 1 ta foydali platforma haqida tajriba almashish.",
+      "O‘z shaxsiy elektron portfoliosini (PDF yoki papka) boyitish.",
+      "Darsda Wordwall o‘yinini amalda qo‘llab, natijasini kuzatish.",
+      "O‘quvchilarning teskari aloqa (refleksiya) varaqasini raqamlashtirish.",
+      "O‘tgan mavzuni mustahkamlash uchun qisqa audio yoki video tushuntirish yozish.",
+      "Yangi o‘rgangan 3 ta kompyuter klaviatura qisqa tugmalarini (hotkey) qo‘llash.",
+      "Bir oylik natijalarni tahlil qilib, eng qulay 5 ta vositani tanlab olish.",
+      "Kelgusi oy uchun yangi raqamli maqsadlarni belgilash va o‘zini tabriklash!"
+    ];
+
+    // --- STATE ---
+    let currentFilter = 'all';
+    let completedDays = JSON.parse(localStorage.getItem('rp_completed_days') || '[]');
+    let savedScore = localStorage.getItem('rp_quiz_score');
+
+    // --- TABS ---
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    // --- GREETING ---
+    function loadName() {
+      const name = localStorage.getItem('rp_teacher_name') || '';
+      document.getElementById('teacherNameInput').value = name;
+      document.getElementById('greetingTitle').textContent = name
+        ? `Assalomu alaykum, ${name}!`
+        : 'Assalomu alaykum, hurmatli pedagog!';
+    }
+
+    function saveName() {
+      const name = document.getElementById('teacherNameInput').value.trim();
+      localStorage.setItem('rp_teacher_name', name);
+      loadName();
+    }
+
+    // --- QUIZ ---
+    function renderQuiz() {
+      const form = document.getElementById('quizForm');
+      form.innerHTML = quizData.map((item, idx) => `
+        <div class="question-item">
+          <div class="question-title">${item.q}</div>
+          ${item.options.map((opt, oIdx) => `
+            <label class="option-label">
+              <input type="radio" name="q${idx}" value="${oIdx}" />
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function checkQuiz() {
+      let score = 0;
+      let answered = 0;
+      quizData.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (selected) {
+          answered++;
+          if (parseInt(selected.value, 10) === item.answer) score++;
+        }
+      });
+
+      const resBox = document.getElementById('quizResult');
+      resBox.style.display = 'block';
+      if (answered < quizData.length) {
+        resBox.style.background = '#fffbeb';
+        resBox.style.borderColor = '#fcd34d';
+        resBox.style.color = '#92400e';
+        resBox.textContent = `Siz ${quizData.length} ta savoldan ${answered} tasiga javob berdingiz. Natija: ${score} / 10 (${score * 10}%).`;
+      } else {
+        resBox.style.background = '#ecfdf5';
+        resBox.style.borderColor = '#6ee7b7';
+        resBox.style.color = '#065f46';
+        let comment = score >= 8 ? "A’lo natija! Raqamli pedagogika ko‘nikmangiz yuqori." :
+                      score >= 5 ? "Yaxshi natija! Yana biroz mashq qilsangiz yanada zo‘r bo‘ladi." :
+                      "Boshlanishi yaxshi! Platformalar va 30 kunlik reja orqali bilimingizni oshiring.";
+        resBox.textContent = `Natijangiz: ${score} / 10 (${score * 10}%). ${comment}`;
+      }
+      localStorage.setItem('rp_quiz_score', `${score}/10`);
+      updateStats();
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizForm').reset();
+      document.getElementById('quizResult').style.display = 'none';
+    }
+
+    // --- PLATFORMS ---
+    function renderPlatforms() {
+      const grid = document.getElementById('platformGrid');
+      grid.innerHTML = platformsData.map(p => `
+        <div class="platform-card">
+          <div>
+            <span class="badge">${p.tag}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <a href="${p.url}" target="_blank" rel="noopener" class="btn" style="text-align:center; text-decoration:none;">Ochish ↗</a>
+        </div>
+      `).join('');
+    }
+
+    // --- 30-DAY PLAN ---
+    function renderPlan() {
+      const list = document.getElementById('planList');
+      list.innerHTML = '';
+      planTasks.forEach((task, idx) => {
+        const day = idx + 1;
+        const isDone = completedDays.includes(day);
+        if (currentFilter === 'todo' && isDone) return;
+        if (currentFilter === 'done' && !isDone) return;
+
+        const item = document.createElement('label');
+        item.className = 'plan-item' + (isDone ? ' done' : '');
+        item.innerHTML = `
+          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleDay(${day})" />
+          <div>
+            <div class="plan-day">${day}-kun</div>
+            <div class="plan-text">${task}</div>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+      updateStats();
+    }
+
+    function toggleDay(day) {
+      if (completedDays.includes(day)) {
+        completedDays = completedDays.filter(d => d !== day);
+      } else {
+        completedDays.push(day);
+      }
+      localStorage.setItem('rp_completed_days', JSON.stringify(completedDays));
+      renderPlan();
+    }
+
+    function filterPlan(type) {
+      currentFilter = type;
+      renderPlan();
+    }
+
+    function resetPlan() {
+      if (confirm("Barcha belgilangan vazifalarni tozalamoqchimisiz?")) {
+        completedDays = [];
+        localStorage.setItem('rp_completed_days', JSON.stringify(completedDays));
+        renderPlan();
+      }
+    }
+
+    function updateStats() {
+      const count = completedDays.length;
+      const pct = Math.round((count / 30) * 100);
+      const score = localStorage.getItem('rp_quiz_score') || '—';
+
+      document.getElementById('homeQuizScore').textContent = score;
+      document.getElementById('homePlanCount').textContent = `${count} / 30`;
+      document.getElementById('homePlanPercent').textContent = `${pct}%`;
+      document.getElementById('homeProgressLabel').textContent = `${pct}%`;
+      document.getElementById('homeProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('planSummaryText').textContent = `Bajarildi: ${count} / 30 vazifa`;
+      document.getElementById('planPercentText').textContent = `${pct}%`;
+      document.getElementById('planProgressBar').style.width = `${pct}%`;
+    }
+
+    // --- QR CODE ---
+    function setQrImage(url) {
+      const cleanUrl = (url || window.location.href).trim();
+      const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(cleanUrl);
+      document.getElementById('qrImage').src = qrApi;
+      document.getElementById('qrUrlText').textContent = cleanUrl;
+    }
+
+    function updateQr() {
+      const val = document.getElementById('customQrUrl').value.trim();
+      setQrImage(val || window.location.href);
+    }
+
+    // --- INIT ---
+    loadName();
+    renderQuiz();
+    renderPlatforms();
+    renderPlan();
+    setQrImage(window.location.href);
+  </script>
+</body>
+</html>
